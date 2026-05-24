@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Arrays</h1>
+
+<p id="demo"></p>
+<!-- Додайте кнопку, назвіть її copy_to_array -->
+<button id="copy_to_array">copy_to_array</button>
+<button id="copy_to_array1">copy_to_array1</button>
+<button id="sort_asc">Сортувати за зростанням</button>
+<button id="sort_desc">Сортувати за спаданням</button>
+<button id="sort_last_digit">Сортувати за останньою цифрою</button>
+<p>Перший масив (Number): містить 0, 0.9, 1.... Число 0.9 зберегло свою точність.</p>
+<p>Другий масив (parseInt): містить 0, 0, 1.... Число 0.9 перетворилося на 0. </p>
+<script>
+//Створіть 3 масиви довжини 5 елементів, заповнити самостійно трьома способами відповідно: 1) переліком, 2) спочатку порожній, потім заповненням кожного елементу окремо (зробіть елементи різного типу) 3) за допомогою new 
+//1)
+const arr1 = [1, 2, 3, 4, 5]
+//2)
+const arr2 = []
+arr2[0]= 0
+arr2[1]=9
+arr2[2]=8
+arr2[3]= 54
+arr2[4]= 0.9
+//3)
+const arr3= new Array(34, 6, 5, 8, 56)
+//Виведіть значення першого та останнього елемента у параграф <p>
+document.getElementById("demo").innerHTML = arr1 + "<br>" + arr2 + "<br>" + arr3 +
+"<br>"+ arr1[0] + "<br>" + arr1[arr1.length - 1] + "<br>"+ arr2[0] + 
+"<br>" + arr2[arr2.length - 1]+ "<br>" + arr3[0] + "<br>" + arr3[arr3.length - 1];
+//Вивести значення всіх елементів масиву через for  та користуючись a.length у параграф <p>\
+let text = "";
+for(let i=0; i<arr1.length; i++){
+	text += arr1[i] + " ";
+}
+text += "<br>";
+
+for(let i=0; i<arr2.length; i++){
+	text += arr2[i] + " ";
+}
+text += "<br>";
+
+for(let i=0; i<arr3.length; i++){
+	text += arr3[i] + " ";
+}
+document.getElementById("demo").innerHTML += text + "<br>";
+
+//Змінити функцію на myfunction1 так, щоб дані з масивів відображалися в таблиці, елементи масиву - окрема комірка (кожне значення всередині тегів <td>), елементи одного масиву у рядку.
+let tx = "";
+function myFunction(value) {
+  tx += "<td>" + value + "</td>";
+}
+//
+tx += "<tr>";
+arr1.forEach(myFunction);
+tx += "</tr>";
+
+tx += "<tr>";
+arr2.forEach(myFunction);   
+tx += "</tr>";
+
+tx += "<tr>";
+arr3.forEach(myFunction);
+tx += "</tr>";
+//Вивести таблицю на сторінку
+tx = "<table border='1'>" + tx + "</table>";
+document.getElementById("demo").innerHTML = tx + "<br>";
+
+//Створити двовимірний масив 4 на 4, заповнити числами.
+const arr4 = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12],
+    [13, 14, 15, 16]
+];
+//Вивести значення з двовимірного масиву у документ.
+let txt = "";
+for(let i=0; i<arr4.length; i++){
+    for(let j=0; j<arr4[i].length; j++){
+        txt += arr4[i][j] + " ";
+    }
+    txt += "<br>";
+}
+document.getElementById("demo").innerHTML += txt;
+//Перевірити, що змінна є масивом можна так Array.isArray(ім’я_масиву)або ім’я_масиву instanceof Array повертають True для масиву.
+document.getElementById("demo").innerHTML += "arr1 это массив: " + Array.isArray(arr1) + "<br>";
+document.getElementById("demo").innerHTML += "arr2 это массив: " + (arr2 instanceof Array);
+//Описано масив const a=[]
+document.getElementById("copy_to_array").onclick = function() {
+    const a = [];
+    //В массив копіюються дані введені у відповідні поля a[i]=
+    const input1 = document.querySelectorAll("td");
+    for(let i=0; i<input1.length; i++){
+        let value = input1[i].value || input1[i].innerText; // Отримуємо значення з поля або текст з комірки
+        a[i] = value;
+    }
+    //Викликати метод сортування з аргументом, що вказує на правило сортування  a.sort(function(a, b){return a - b});
+    a.sort(function(a, b) { return a - b; });
+    document.getElementById("demo").innerHTML += "<br>: Відсортований масив: " + a.join(", "); 
+}
+//Зробити перетворення даних, що зберігаються в масив на числові (parseInt(inputs[i].value)). Чи вірно тепер відбувається сортування? 
+//Сортування не відбувається правильно, тому що parseInt перетворює рядки на цілі числа, і якщо в масиві є числа з десятковими дробами (наприклад, 0.9), вони будуть перетворені на 0, що призведе до неправильного порядку сортування.
+document.getElementById("copy_to_array1").onclick = function() {
+    const b = [];
+    const input1 = document.querySelectorAll("td");
+    
+    for(let i=0; i<input1.length; i++){
+        b[i] = parseInt(input1[i].value || input1[i].innerText); 
+    }
+    //Викликати метод сортування з аргументом, що вказує на правило сортування  a.sort(function(a, b){return a - b});
+    b.sort(function(a, b) { return a - b; });
+    document.getElementById("demo").innerHTML += "<br>: Відсортований масив (parseInt): " + b.join(", ");}
+//Створити нові кнопки, щоб сортування відбувалось за зростанням та  за спаданням 
+document.getElementById("sort_asc").onclick = function() {
+    const input1 = document.querySelectorAll("td");
+    const arr = [];
+    for(let i=0; i<input1.length; i++){
+        arr[i] = parseFloat(input1[i].value || input1[i].innerText); 
+    }
+    arr.sort(function(a, b) { return a - b; });
+    document.getElementById("demo").innerHTML += "<br>: Відсортований масив за зростанням: " + arr.join(", ");}
+document.getElementById("sort_desc").onclick = function() {
+    const input1 = document.querySelectorAll("td");
+    const arr = [];
+    for(let i=0; i<input1.length; i++){
+        arr[i] = parseFloat(input1[i].value || input1[i].innerText); 
+    }
+    arr.sort(function(a, b) { return b - a; });
+    document.getElementById("demo").innerHTML += "<br>: Відсортований масив за спаданням: " + arr.join(", ");}
+//Змінити правило сортування так, щоб сортування відбувалось за останньою цифрою числа (користуючись % - остача від ділення) (Ще одна кнопка)
+document.getElementById("sort_last_digit").onclick = function() {
+    const input1 = document.querySelectorAll("td");
+    const arr = [];
+    for(let i=0; i<input1.length; i++){
+        arr[i] = parseFloat(input1[i].value || input1[i].innerText); 
+    }
+    arr.sort(function(a, b) { return (a % 10) - (b % 10); });
+    document.getElementById("demo").innerHTML += "<br>: Відсортований масив за останньою цифрою: " + arr.join(", ");}
+</script>
+
+</body>
+</html>
